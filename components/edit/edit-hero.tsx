@@ -118,7 +118,7 @@ export function EditHero() {
 
 function Panel1({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
   return (
-    <div className="grid h-full grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-16">
+    <div className="grid h-full grid-cols-1 items-center gap-y-10 pt-[10vh] md:grid-cols-12 md:gap-x-16 md:pt-[16vh]">
       <motion.div
         variants={stagger}
         initial="hidden"
