@@ -275,30 +275,63 @@ export function Nav() {
               </span>
             </button>
 
-            {/* Center: wordmark */}
+            {/* Center: wordmark.
+                File naming describes the target background:
+                  - `white-bg-logo.png` = dark-coloured mark, for use ON white bg
+                  - `dark-bg-logo.png`  = white-coloured mark, for use ON dark bg
+                Previously the swap was driven by React state (`navHovered`),
+                which could lag behind the CSS `group-hover/nav:bg-white` that
+                flips the bar background on desktop — so the bar would turn
+                white while the logo stayed on the dark-bg (light) asset and
+                disappear. Now both logos render stacked and visibility is
+                driven by the same CSS `group-hover/nav` (and the `navLight`
+                override for product/checkout/exclusive pages), so logo and
+                bar background can never go out of sync. */}
             <Link
               href="/"
               aria-label="THE LUXE VERSION — home"
               className="absolute left-1/2 top-1/2 z-[60] -translate-x-1/2 -translate-y-1/2"
             >
-              {/* File naming describes the target background:
-                    - `white-bg-logo.png` = dark-coloured mark, for use ON white bg
-                    - `dark-bg-logo.png`  = white-coloured mark, for use ON dark bg
-                  The panel reads light in three cases:
-                    1. `navLight` pages (products / checkout / exclusive) always
-                       render on a white panel.
-                    2. `navHovered` on any other page flips the dark bar to
-                       white via `md:group-hover/nav:bg-white`.
-                    3. Overlay menu excluded (`!menuOpen`) — when the mobile
-                       overlay is open the panel is dark regardless. */}
-              <Image
-                src={(navLight || navHovered) && !menuOpen ? "/white-bg-logo.png" : "/dark-bg-logo.png"}
-                alt="The Luxe Version"
-                width={2172}
-                height={724}
-                priority
-                className="h-8 w-auto md:h-12"
-              />
+              <div className="relative h-8 w-[calc(2172/724*2rem)] md:h-12 md:w-[calc(2172/724*3rem)]">
+                {/* Dark-bg (light-coloured) mark — the default over the dark
+                    nav bar. Fades out when the bar inverts to white on
+                    desktop hover, and is hidden entirely on `navLight` pages
+                    (where the bar is always white). */}
+                <Image
+                  src="/dark-bg-logo.png"
+                  alt="The Luxe Version"
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 144px, 96px"
+                  className={clsx(
+                    "object-contain transition-opacity duration-500 ease-silk",
+                    menuOpen
+                      ? "opacity-100" // overlay is dark — keep light-mark visible
+                      : navLight
+                        ? "opacity-0" // bar is white — hide light-mark
+                        : "opacity-100 md:group-hover/nav:opacity-0" // default + hover flip
+                  )}
+                />
+                {/* White-bg (dark-coloured) mark — shown whenever the bar is
+                    light. Mirrors the bar's own `bg-white` conditions so the
+                    two stay perfectly in sync. */}
+                <Image
+                  src="/white-bg-logo.png"
+                  alt=""
+                  aria-hidden
+                  fill
+                  priority
+                  sizes="(min-width: 768px) 144px, 96px"
+                  className={clsx(
+                    "object-contain transition-opacity duration-500 ease-silk",
+                    menuOpen
+                      ? "opacity-0"
+                      : navLight
+                        ? "opacity-100"
+                        : "opacity-0 md:group-hover/nav:opacity-100"
+                  )}
+                />
+              </div>
             </Link>
 
             {/* Right: utility icons */}

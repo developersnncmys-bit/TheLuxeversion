@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { EDITS, PRODUCTS, type Product } from "@/lib/content";
-import { EditHero } from "@/components/edit/edit-hero";
+import { EditHero } from "@/components/edit/edit-hero-chapters";
 import { EditIntro } from "@/components/edit/edit-intro";
 import { EditSection } from "@/components/edit/edit-section";
 import { EditClosing } from "@/components/edit/edit-closing";

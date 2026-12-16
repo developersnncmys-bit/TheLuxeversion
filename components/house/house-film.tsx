@@ -22,7 +22,7 @@ export function HouseFilm() {
 
   return (
     <section
-      className="relative bg-ink py-12 text-chalk md:py-16"
+      className="relative bg-ink pt-0 pb-12 text-chalk md:-mt-6 md:pb-16"
       aria-labelledby="house-film-heading"
     >
       <div className="mx-auto max-w-editorial px-6 md:px-14">
