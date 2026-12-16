@@ -23,7 +23,7 @@ export function HouseHero() {
     >
       <motion.div style={{ y, scale }} className="absolute inset-0">
         <Image
-          src="/images/new-banner/sculptures-stone.webp"
+          src="/images/new-banner/house-new.png"
           alt="The House — the studio at dusk"
           fill
           priority

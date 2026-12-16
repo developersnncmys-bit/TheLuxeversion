@@ -19,7 +19,7 @@ import { useEffect, useState, type ReactNode } from "react";
 //
 // Previous implementations preserved at `edit-hero-chapters.tsx`.
 
-const SLIDE_DURATION_MS = 5000;
+const SLIDE_DURATION_MS = 3500;
 const SLIDES_COUNT = 3;
 
 const stagger: Variants = {
@@ -61,7 +61,7 @@ export function EditHero() {
       className="relative overflow-hidden bg-ink text-chalk"
       aria-labelledby="edit-hero-heading"
     >
-      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col px-6 pt-24 pb-24 md:px-14 md:pt-32 md:pb-24">
+      <div className="relative mx-auto flex min-h-[100svh] w-full max-w-[1500px] flex-col px-6 pt-32 pb-20 md:px-14 md:pt-44 md:pb-24">
         {/* ── Slide stage ─────────────────────────────────────────── */}
         <div className="relative flex flex-1 items-center">
           <AnimatePresence mode="wait">
@@ -100,57 +100,55 @@ function Slide({ children }: { children: ReactNode }) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────
-// Slide 1 — Chapter One (giant italic LEFT, column RIGHT)
+// Slide 1 — Chapter One: centred hero composition
+//   Small eyebrow + hairline → GIANT italic epigraph (hero) → lead
+//   statement → body paragraph → pull quote. One dominant focal point.
 // ─────────────────────────────────────────────────────────────────────────
 function SlideOne() {
   return (
-    <div className="grid w-full grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-14 md:gap-y-0">
-      <div className="md:col-span-7">
-        <motion.p
-          variants={fadeUp}
-          className="mb-5 text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:mb-8 md:text-[11px]"
-        >
-          Chapter One — The Edit
-        </motion.p>
-        <motion.h1
-          id="edit-hero-heading"
-          variants={fadeUp}
-          className="font-display text-[clamp(2rem,5vw,4.5rem)] font-light italic leading-[0.95] tracking-[-0.025em] text-chalk [text-wrap:balance]"
-        >
-          Une certaine
-          <br />
-          idée de la
-          <br />
-          beauté.
-        </motion.h1>
-      </div>
-
-      <div className="md:col-span-5 md:pb-4">
-        <motion.p
-          variants={fadeUp}
-          className="font-display text-[clamp(1rem,1.4vw,1.25rem)] font-light leading-[1.3] text-chalk [text-wrap:balance]"
-        >
-          The extraordinary, seen through a different lens.
-        </motion.p>
-        <motion.p
-          variants={fadeUp}
-          className="mt-5 max-w-sm font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.65] text-chalk/75 md:mt-6"
-        >
-          Inspired by the interplay of art, design and the unexpected,
-          THE&nbsp;EDIT brings together a considered ensemble of sculptural
-          forms, objets d&rsquo;art and expressive silhouettes.
-        </motion.p>
-        <motion.div
-          variants={fadeUp}
-          className="mt-5 max-w-sm border-l border-chalk/30 pl-4 md:mt-6"
-        >
-          <p className="font-display text-[clamp(0.8125rem,0.95vw,1rem)] font-light italic leading-[1.5] text-chalk/90">
-            The House approaches the art of selection with the same
-            discernment and artistic intention that define its design
-            philosophy.
-          </p>
-        </motion.div>
-      </div>
+    <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+      <motion.p
+        variants={fadeUp}
+        className="text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:text-[11px]"
+      >
+        Chapter One — The Edit
+      </motion.p>
+      <motion.span
+        variants={fadeUp}
+        aria-hidden
+        className="my-5 block h-px w-14 bg-chalk/40 md:my-6 md:w-20"
+      />
+      <motion.h1
+        id="edit-hero-heading"
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+        className="font-display text-[clamp(2rem,4.75vw,4.25rem)] font-light italic leading-[1.02] tracking-[-0.02em] text-chalk [text-wrap:balance]"
+      >
+        Une certaine idée de la beauté.
+      </motion.h1>
+      <motion.p
+        variants={fadeUp}
+        className="mt-8 font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light leading-[1.3] text-chalk/90 [text-wrap:balance] md:mt-10"
+      >
+        The extraordinary, seen through a different lens.
+      </motion.p>
+      <motion.p
+        variants={fadeUp}
+        className="mt-4 max-w-xl font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.6] text-chalk/70 md:mt-5"
+      >
+        Inspired by the interplay of art, design and the unexpected,
+        THE&nbsp;EDIT brings together a considered ensemble of sculptural
+        forms, objets d&rsquo;art and expressive silhouettes.
+      </motion.p>
+      <motion.p
+        variants={fadeUp}
+        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light italic leading-[1.5] text-chalk/85 md:mt-5"
+      >
+        “The House approaches the art of selection with the same
+        discernment and artistic intention that define its design
+        philosophy.”
+      </motion.p>
     </div>
   );
 }
@@ -158,54 +156,58 @@ function SlideOne() {
 // ─────────────────────────────────────────────────────────────────────────
 // Slide 2 — Chapter Two (column LEFT, giant ATELIER PRIVÉ RIGHT)
 // ─────────────────────────────────────────────────────────────────────────
+// ─────────────────────────────────────────────────────────────────────────
+// Slide 2 — Chapter Two: centred hero composition
+//   Small eyebrow + hairline → italic kicker → GIANT ATELIER PRIVÉ (hero) →
+//   body paragraph → pull quote. Same rhythm as Slide 1 so the two feel
+//   like two takes of the same hero format.
+// ─────────────────────────────────────────────────────────────────────────
 function SlideTwo() {
   return (
-    <div className="grid w-full grid-cols-1 items-center gap-y-10 md:grid-cols-12 md:gap-x-14 md:gap-y-0">
-      <div className="md:col-span-5 md:order-1 md:pt-20 md:pb-4">
-        <motion.p
-          variants={fadeUp}
-          className="mb-5 text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:mb-8 md:text-[11px]"
-        >
-          Chapter Two — Beyond the Edit
-        </motion.p>
-        <motion.p
-          variants={fadeUp}
-          className="font-display text-[clamp(1rem,1.4vw,1.25rem)] font-light italic leading-[1.3] text-chalk/80"
-        >
-          A more intimate expression of artistry —
-        </motion.p>
-        <motion.p
-          variants={fadeUp}
-          className="mt-5 max-w-sm font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.65] text-chalk/75 md:mt-6"
-        >
-          Through private commissions, the House conceives and crafts
-          singular works — every nuance of form, scale, material and
-          finish individually tailored to the architectural setting,
-          aesthetic sensibility and personal vision of its patron.
-        </motion.p>
-        <motion.div
-          variants={fadeUp}
-          className="mt-5 max-w-sm border-l border-chalk/30 pl-4 md:mt-6"
-        >
-          <p className="font-display text-[clamp(0.8125rem,0.95vw,1rem)] font-light italic leading-[1.5] text-chalk/90">
-            An intimate dialogue between the House and the individual,
-            where personal taste finds expression in a work of art entirely
-            one&rsquo;s own.
-          </p>
-        </motion.div>
-      </div>
-
-      <div className="md:col-span-7 md:order-2 md:text-right">
-        <motion.h2
-          id="atelier-prive-heading"
-          variants={fadeUp}
-          className="font-display text-[clamp(2.25rem,5.5vw,5rem)] font-semibold uppercase leading-[0.9] tracking-[0.03em] text-chalk"
-        >
-          Atelier
-          <br />
-          Privé
-        </motion.h2>
-      </div>
+    <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+      <motion.p
+        variants={fadeUp}
+        className="text-[10px] uppercase tracking-[0.32em] text-chalk/55 md:text-[11px]"
+      >
+        Chapter Two — Beyond the Edit
+      </motion.p>
+      <motion.span
+        variants={fadeUp}
+        aria-hidden
+        className="my-5 block h-px w-14 bg-chalk/40 md:my-6 md:w-20"
+      />
+      <motion.p
+        variants={fadeUp}
+        className="font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light italic leading-[1.3] text-chalk/75"
+      >
+        A more intimate expression of artistry —
+      </motion.p>
+      <motion.h2
+        id="atelier-prive-heading"
+        initial={{ opacity: 0, scale: 0.96, y: 16 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+        className="mt-3 font-display text-[clamp(2.25rem,5.25vw,4.75rem)] font-semibold uppercase leading-[0.95] tracking-[0.07em] text-chalk md:mt-4"
+      >
+        Atelier Privé
+      </motion.h2>
+      <motion.p
+        variants={fadeUp}
+        className="mt-8 max-w-xl font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.6] text-chalk/70 md:mt-10"
+      >
+        Through private commissions, the House conceives and crafts
+        singular works — every nuance of form, scale, material and
+        finish individually tailored to the architectural setting,
+        aesthetic sensibility and personal vision of its patron.
+      </motion.p>
+      <motion.p
+        variants={fadeUp}
+        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light italic leading-[1.5] text-chalk/85 md:mt-5"
+      >
+        “An intimate dialogue between the House and the individual,
+        where personal taste finds expression in a work of art entirely
+        one&rsquo;s own.”
+      </motion.p>
     </div>
   );
 }
