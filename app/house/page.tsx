@@ -21,7 +21,7 @@ export default function HousePage() {
       <HousePointOfView />
       <HouseFilm />
       <HouseArtOfObjects />
-      <HouseMaterials />
+      {/* <HouseMaterials /> */}
       <HouseCraft />
       <HouseStory />
       <HouseClosing />

@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 
 export function HouseArtOfObjects() {
@@ -47,28 +46,6 @@ export function HouseArtOfObjects() {
             </motion.article>
           ))}
         </div>
-
-        {/* Full-bleed still — the philosophy embodied. Sits below the tenets to close the chapter. */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-10% 0px" }}
-          transition={{ duration: 1.3, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-24 md:mt-32"
-        >
-          <div className="relative aspect-[16/9] w-full overflow-hidden bg-onyx">
-            <Image
-              src="/images/new-banner/studio.webp"
-              alt="A single sculpted form — the room around it, kept quiet"
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          </div>
-          <p className="mt-6 text-[10px] uppercase tracking-[0.32em] text-chalk/40">
-            A procession of forms · Hand-carved stone
-          </p>
-        </motion.div>
       </div>
     </section>
   );
