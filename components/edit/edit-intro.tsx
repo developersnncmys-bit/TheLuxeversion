@@ -14,8 +14,8 @@ const container: Variants = {
   visible: {
     transition: {
       // Children animate in sequence with a small delay between each
-      staggerChildren: 0.025,
-      delayChildren: 1.0
+      staggerChildren: 0.018,
+      delayChildren: 0.5
     }
   }
 };
@@ -26,7 +26,7 @@ const wordVariant: Variants = {
     opacity: 1,
     y: 0,
     filter: "blur(0px)",
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] }
   }
 };
 
@@ -49,7 +49,7 @@ export function EditIntro() {
         initial={{ clipPath: "inset(0 100% 0 0)" }}
         whileInView={{ clipPath: "inset(0 0 0 0)" }}
         viewport={{ once: true, margin: "-15% 0px" }}
-        transition={{ duration: 1.4, ease: [0.76, 0, 0.24, 1] }}
+        transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
         className="absolute inset-0 bg-ink"
       />
 
