@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -38,7 +38,7 @@ export function ExclusiveClosing() {
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 max-w-md text-[13px] leading-[1.9] text-chalk/70 md:text-[14px]"
         >
-          In addition to the pieces featured within Luxe Exclusive, our studio
+          In addition to the pieces featured within Luxe Atelier, our studio
           undertakes private commissions tailored to individual requirements.
           From artistic concepts and reference images to specific dimensions and
           finishes, each piece is developed in close consultation with the client

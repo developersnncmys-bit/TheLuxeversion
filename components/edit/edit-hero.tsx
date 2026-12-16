@@ -19,7 +19,7 @@ import { useEffect, useState, type ReactNode } from "react";
 //
 // Previous implementations preserved at `edit-hero-chapters.tsx`.
 
-const SLIDE_DURATION_MS = 3500;
+const SLIDE_DURATION_MS = 6000;
 const SLIDES_COUNT = 3;
 
 const stagger: Variants = {
@@ -40,18 +40,10 @@ const fadeUp: Variants = {
 
 export function EditHero() {
   const [index, setIndex] = useState(0);
-  // `cycle` increments each time the slideshow wraps back to slide 1. It's
-  // used as a `key` on the progress bar so the bar snaps back to 0 instantly
-  // at the loop boundary instead of animating backwards.
-  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     const t = window.setTimeout(() => {
-      setIndex((i) => {
-        const next = (i + 1) % SLIDES_COUNT;
-        if (next === 0) setCycle((c) => c + 1);
-        return next;
-      });
+      setIndex((i) => (i + 1) % SLIDES_COUNT);
     }, SLIDE_DURATION_MS);
     return () => window.clearTimeout(t);
   }, [index]);
@@ -71,8 +63,6 @@ export function EditHero() {
           </AnimatePresence>
         </div>
 
-        {/* ── Timeline only (no counter, no dots) ────────────────── */}
-        <SlideNav index={index} cycle={cycle} />
       </div>
     </section>
   );
@@ -123,7 +113,7 @@ function SlideOne() {
         initial={{ opacity: 0, scale: 0.96, y: 16 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
-        className="font-display text-[clamp(2rem,4.75vw,4.25rem)] font-light italic leading-[1.02] tracking-[-0.02em] text-chalk [text-wrap:balance]"
+        className="font-display text-[clamp(2rem,4.75vw,4.25rem)] font-light leading-[1.02] tracking-[-0.02em] text-chalk [text-wrap:balance]"
       >
         Une certaine idée de la beauté.
       </motion.h1>
@@ -143,7 +133,7 @@ function SlideOne() {
       </motion.p>
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light italic leading-[1.5] text-chalk/85 md:mt-5"
+        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light leading-[1.5] text-chalk/85 md:mt-5"
       >
         “The House approaches the art of selection with the same
         discernment and artistic intention that define its design
@@ -178,7 +168,7 @@ function SlideTwo() {
       />
       <motion.p
         variants={fadeUp}
-        className="font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light italic leading-[1.3] text-chalk/75"
+        className="font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light leading-[1.3] text-chalk/75"
       >
         A more intimate expression of artistry —
       </motion.p>
@@ -202,7 +192,7 @@ function SlideTwo() {
       </motion.p>
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light italic leading-[1.5] text-chalk/85 md:mt-5"
+        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light leading-[1.5] text-chalk/85 md:mt-5"
       >
         “An intimate dialogue between the House and the individual,
         where personal taste finds expression in a work of art entirely
@@ -230,7 +220,7 @@ function SlideThree() {
       </motion.div>
       <motion.p
         variants={fadeUp}
-        className="font-display text-[clamp(1.5rem,3vw,2.75rem)] font-light italic leading-[1.1] tracking-[-0.01em] text-chalk [text-wrap:balance]"
+        className="font-display text-[clamp(1.5rem,3vw,2.75rem)] font-light leading-[1.1] tracking-[-0.01em] text-chalk [text-wrap:balance]"
       >
         An expression of taste.
         <br />
@@ -240,28 +230,3 @@ function SlideThree() {
   );
 }
 
-// ─────────────────────────────────────────────────────────────────────────
-// Timeline slide indicator — one continuous hairline that fills across the
-// FULL sequence of slides, not per slide. Slide 1 fills it to 1/3, slide 2
-// to 2/3, slide 3 to full. At the loop boundary (cycle increments) the key
-// changes and the bar snaps back to 0 ready to fill again.
-// ─────────────────────────────────────────────────────────────────────────
-function SlideNav({ index, cycle }: { index: number; cycle: number }) {
-  return (
-    <div className="mx-auto mt-10 w-full max-w-sm md:mt-12 md:max-w-md">
-      <div className="relative h-px w-full overflow-hidden bg-chalk/20">
-        <motion.div
-          key={cycle}
-          initial={{ scaleX: 0 }}
-          animate={{ scaleX: (index + 1) / SLIDES_COUNT }}
-          transition={{
-            duration: SLIDE_DURATION_MS / 1000,
-            ease: "linear"
-          }}
-          style={{ transformOrigin: "left" }}
-          className="h-full w-full bg-chalk"
-        />
-      </div>
-    </div>
-  );
-}

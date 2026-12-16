@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import {
   createContext,
@@ -16,7 +16,7 @@ import {
   type Product
 } from "@/lib/content";
 
-// Resolve a handle against both the main catalogue and the Luxe Exclusive
+// Resolve a handle against both the main catalogue and the Luxe Atelier
 // line, returning the Product-shaped record the cart drawer expects.
 function findAny(handle: string): Product | undefined {
   const p = PRODUCTS.find((x) => x.handle === handle);
@@ -354,7 +354,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   // Filter the globally-persisted orders down to the current signed-in
-  // visitor. Each order carries contact.email at the time it was placed —
+  // visitor. Each order carries contact.email at the time it was placed â€”
   // orders only "belong" to a visitor whose email matches, so switching
   // accounts on the same browser doesn't leak previous orders.
   const myOrders = useMemo(() => {

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { motion } from "framer-motion";
 
@@ -27,7 +27,7 @@ export function ExclusiveIntro() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:leading-[1.8]"
         >
-          Each piece within Luxe Exclusive is made to order, tailored to
+          Each piece within Luxe Atelier is made to order, tailored to
           individual preferences and specifications. Shaped by hand and finished
           with meticulous attention to detail, every sculpture reflects the
           artistry of our makers and the enduring aesthetic of the House.

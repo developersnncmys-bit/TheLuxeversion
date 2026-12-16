@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -45,7 +45,7 @@ export function ExclusiveHero() {
           transition={{ duration: 0.6, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
           className="mb-8 text-[10px] uppercase tracking-[0.38em] text-chalk/70"
         >
-          Made to Order · In-House
+          Made to Order Â· In-House
         </motion.p>
 
         <motion.h1
@@ -55,7 +55,7 @@ export function ExclusiveHero() {
           transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-[clamp(1.75rem,4vw,3.5rem)] font-light uppercase leading-[1.05] tracking-[0.03em]"
         >
-          Luxe Exclusive
+          Luxe Atelier
         </motion.h1>
 
         <motion.span

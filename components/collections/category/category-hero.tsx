@@ -18,6 +18,17 @@ type Props = {
   // When present, this image renders on iPad-sized screens while `image`
   // continues to drive true desktop (lg+) views.
   tabletImage?: string;
+  // CSS object-position value for the hero image (default: "center"). Use e.g.
+  // "center 20%" to anchor the image's focal point higher, pushing the subject
+  // visually down within the fixed card.
+  imagePosition?: string;
+  // When true, the left-weighted scrim is not rendered — lets the image read
+  // without any dimming overlay.
+  hideScrim?: boolean;
+  // Vertical anchor for the title cluster on desktop. Default "bottom" — the
+  // existing behaviour. "top" pins the cluster to the upper area of the hero
+  // (useful when the image's subject lives in the bottom half of the frame).
+  textAnchor?: "top" | "bottom";
 };
 
 export function CategoryHero({
@@ -27,8 +38,12 @@ export function CategoryHero({
   image,
   imageAlt,
   mobileImage,
-  tabletImage
+  tabletImage,
+  imagePosition,
+  hideScrim,
+  textAnchor = "bottom"
 }: Props) {
+  const posStyle = imagePosition ? { objectPosition: imagePosition } : undefined;
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -56,6 +71,7 @@ export function CategoryHero({
               fill
               priority
               sizes="100vw"
+              style={posStyle}
               className="object-cover md:hidden"
             />
           )}
@@ -66,6 +82,7 @@ export function CategoryHero({
               fill
               priority
               sizes="100vw"
+              style={posStyle}
               // iPad Pro 13 sits at ~1032px, which Tailwind treats as `lg`.
               // Extending the tablet range through `xl-1` (up to 1279px) so
               // iPad-sized screens actually get the tablet art.
@@ -78,6 +95,7 @@ export function CategoryHero({
             fill
             priority
             sizes="100vw"
+            style={posStyle}
             className={clsx(
               "object-cover",
               mobileImage && "hidden md:block",
@@ -87,13 +105,26 @@ export function CategoryHero({
         </motion.div>
 
         {/* Left-weighted scrim — keeps the text readable without darkening the
-            image where it doesn't need to be. */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent md:from-ink/60 md:via-ink/15 md:to-transparent lg:w-3/5"
-        />
+            image where it doesn't need to be. Opt-out via `hideScrim`. */}
+        {!hideScrim && (
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/30 to-transparent md:from-ink/60 md:via-ink/15 md:to-transparent lg:w-3/5"
+          />
+        )}
 
-        <div className="relative z-10 flex min-h-[100svh] md:min-h-[90svh] items-start px-6 pb-20 pt-36 md:px-14 md:pb-28 md:pt-[22vh] xl:items-end xl:px-20 xl:pb-36 xl:pt-40">
+        <div
+          className={clsx(
+            "relative z-10 flex min-h-[100svh] md:min-h-[90svh] px-6 md:px-14 xl:px-20",
+            textAnchor === "top"
+              ? // Top-anchored: cluster sits in the upper portion of the hero,
+                // but still well below the fixed nav (wordmark + sublinks +
+                // floating dropdown pill occupy ~26vh on desktop).
+                "items-start pt-40 pb-16 md:pt-[26vh] md:pb-20 xl:pt-[28vh] xl:pb-24"
+              : // Bottom-anchored (default): title clusters near the lower edge on xl.
+                "items-start pt-36 pb-20 md:pt-[22vh] md:pb-28 xl:items-end xl:pb-36 xl:pt-40"
+          )}
+        >
           <div className="mx-auto max-w-xl text-center xl:mx-0 xl:text-left">
             {/* Hero text uses `animate` (fires on mount) rather than
                 `whileInView`. When the text sits near the top of the hero

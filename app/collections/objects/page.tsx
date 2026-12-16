@@ -16,8 +16,11 @@ export default function ObjectsPage() {
         kicker="The Collection"
         title="Objects"
         description="Sculptural and quiet — the objects that finish a room. Sculptures in hand-carved wood and cast bronze, vessels wheel-thrown in stoneware and glass. Each conceived as a composition, sized to be lived with."
-        image="/images/banners/Objectsbanner.png"
+        image="/images/new-banner/new.png"
         imageAlt="An arrangement of objects — a curated composition"
+        imagePosition="center 15%"
+        hideScrim
+        textAnchor="top"
       />
       <ObjectsCatalog products={PRODUCTS} />
     </>

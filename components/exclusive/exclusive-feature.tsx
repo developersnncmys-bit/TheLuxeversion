@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -6,7 +6,7 @@ import { SafeImage } from "@/components/ui/safe-image";
 import { useStore } from "@/components/store/store-provider";
 import type { ExclusivePiece as ExclusivePieceType } from "@/lib/content";
 
-// The featured piece of the Luxe Exclusive line — a single centred vitrine.
+// The featured piece of the Luxe Atelier line â€” a single centred vitrine.
 // Loud only in the sense that everything is axis-aligned around it: image in
 // the centre of the viewport, caption stacked beneath, generous negative
 // space top and bottom so the piece reads as a hero exhibit.
@@ -23,7 +23,7 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
       className="relative bg-ink text-chalk"
     >
       <div className="mx-auto flex max-w-editorial flex-col items-center px-6 pt-16 pb-20 text-center md:px-14 md:pt-20 md:pb-24">
-        {/* Eyebrow — the only thing above the piece. Positions it as the one
+        {/* Eyebrow â€” the only thing above the piece. Positions it as the one
             to look at. */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -35,7 +35,7 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
           The Featured Piece
         </motion.p>
 
-        {/* Image — portrait, centred. Smaller than you'd expect; the air
+        {/* Image â€” portrait, centred. Smaller than you'd expect; the air
             around it is the point. */}
         <motion.figure
           initial={{ opacity: 0, y: 18 }}
@@ -47,7 +47,7 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
           <Link href={`/exclusive/${piece.slug}`} aria-label={`Open ${piece.name}`} className="group block h-full w-full">
             <SafeImage
               src={piece.image}
-              alt={`${piece.name} — ${piece.discipline}`}
+              alt={`${piece.name} â€” ${piece.discipline}`}
               fallbackSeed={`feature-${piece.slug}`}
               fill
               sizes="(min-width: 1024px) 54vw, (min-width: 768px) 62vw, 88vw"
@@ -57,7 +57,7 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
           </Link>
         </motion.figure>
 
-        {/* Discipline + name — centred, with a hairline between the piece and
+        {/* Discipline + name â€” centred, with a hairline between the piece and
             the words so the caption feels placed rather than attached. */}
         <motion.span
           aria-hidden
@@ -108,10 +108,10 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
           transition={{ duration: 0.55, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 text-[10px] uppercase tracking-[0.26em] text-chalk/45"
         >
-          {piece.material} · {piece.dimensions} · Lead time {piece.leadTime}
+          {piece.material} Â· {piece.dimensions} Â· Lead time {piece.leadTime}
         </motion.p>
 
-        {/* Price + Add to Bag — centred, same button weight as the piece
+        {/* Price + Add to Bag â€” centred, same button weight as the piece
             cards below. */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -121,7 +121,7 @@ export function ExclusiveFeature({ piece }: { piece: ExclusivePieceType }) {
           className="mt-10 flex flex-col items-center gap-6"
         >
           <p className="font-display text-[clamp(1.25rem,1.5vw,1.5rem)] font-light tracking-[0.02em] text-chalk">
-            ₹ {piece.price.inr.toLocaleString("en-IN")}
+            â‚¹ {piece.price.inr.toLocaleString("en-IN")}
             <span className="text-chalk/50">*</span>
           </p>
 

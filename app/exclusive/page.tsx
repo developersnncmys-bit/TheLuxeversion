@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { EXCLUSIVE_PIECES } from "@/lib/content";
 import { ExclusiveHero } from "@/components/exclusive/exclusive-hero";
 import { ExclusiveIntro } from "@/components/exclusive/exclusive-intro";
@@ -8,7 +8,7 @@ import { ExclusiveClosing } from "@/components/exclusive/exclusive-closing";
 import { ExclusivePromise } from "@/components/exclusive/exclusive-promise";
 
 export const metadata: Metadata = {
-  title: "Luxe Exclusive — The Luxe Version",
+  title: "Luxe Atelier â€” The Luxe Version",
   description:
     "A small line of in-house pieces, made to order and finished by hand at the studio."
 };

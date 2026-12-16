@@ -22,7 +22,7 @@ export function CollectionInterlude() {
     >
       <motion.div style={{ y }} className="absolute inset-0 scale-[1.15]">
         <Image
-          src="/images/new-banner/edit-hero.webp"
+          src="/images/new-banner/collection-section.webp"
           alt=""
           fill
           sizes="100vw"
