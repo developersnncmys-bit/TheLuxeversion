@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import {
   createContext,
@@ -354,7 +354,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   // Filter the globally-persisted orders down to the current signed-in
-  // visitor. Each order carries contact.email at the time it was placed â€”
+  // visitor. Each order carries contact.email at the time it was placed —
   // orders only "belong" to a visitor whose email matches, so switching
   // accounts on the same browser doesn't leak previous orders.
   const myOrders = useMemo(() => {

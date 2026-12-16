@@ -1,9 +1,9 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { InfoPageHero } from "@/components/info/info-page-hero";
 import { InfoPageProse } from "@/components/info/info-page-prose";
 
 export const metadata: Metadata = {
-  title: "Return, Refund & Replacement Policy â€” The Luxe Version",
+  title: "Return, Refund & Replacement Policy — The Luxe Version",
   description:
     "How to return a piece, the window and conditions that apply, how refunds are issued, and when a replacement is offered in place of a refund."
 };
@@ -24,7 +24,7 @@ export default function ReturnsPage() {
             heading: "The Return Window",
             paragraphs: [
               "You have thirty days from the day the piece arrives at your address to tell us it isn't right. Write within that window and the return is accepted; after thirty days, the piece is yours.",
-              "Made-to-order, bespoke commissions, and Luxe Atelier pieces are not returnable â€” they are conceived for a specific room and cannot be remade for another."
+              "Made-to-order, bespoke commissions, and Luxe Atelier pieces are not returnable — they are conceived for a specific room and cannot be remade for another."
             ]
           },
           {
@@ -43,22 +43,22 @@ export default function ReturnsPage() {
             heading: "How to Initiate a Return",
             bullets: [
               {
-                label: "01 Â· Write",
+                label: "01 · Write",
                 body:
                   "Send a note through the Contact page or to clientcare@theluxeversion.com with your reference number and a photograph of the piece in your room. We respond within two working days."
               },
               {
-                label: "02 Â· Collection",
+                label: "02 · Collection",
                 body:
-                  "The studio arranges white-glove collection at a time that suits you â€” anywhere in India within seven working days, international within fourteen."
+                  "The studio arranges white-glove collection at a time that suits you — anywhere in India within seven working days, international within fourteen."
               },
               {
-                label: "03 Â· Inspection",
+                label: "03 · Inspection",
                 body:
                   "On arrival at the studio, the piece is inspected against the pre-dispatch record within three working days. A note on the outcome is sent the same day."
               },
               {
-                label: "04 Â· Refund",
+                label: "04 · Refund",
                 body:
                   "Once inspection is cleared, the full purchase price is returned to the original payment method within seven to ten working days. The original shipping charge, where separately itemised, is non-refundable."
               }
@@ -75,8 +75,8 @@ export default function ReturnsPage() {
           {
             heading: "Replacements",
             paragraphs: [
-              "A replacement is offered â€” in place of a refund â€” where a piece arrives damaged, has a verifiable manufacturing defect, or does not match the dispatched specification. Replacements are issued at no additional cost to the customer.",
-              "Where the edition permits, the exact piece is replaced from the next available production run. Where it does not â€” for one-of-a-kind pieces â€” the studio proposes an equivalent from the current collection or arranges restoration by the original maker, at the customer's preference.",
+              "A replacement is offered — in place of a refund — where a piece arrives damaged, has a verifiable manufacturing defect, or does not match the dispatched specification. Replacements are issued at no additional cost to the customer.",
+              "Where the edition permits, the exact piece is replaced from the next available production run. Where it does not — for one-of-a-kind pieces — the studio proposes an equivalent from the current collection or arranges restoration by the original maker, at the customer's preference.",
               "Replacement lead times depend on the piece and are communicated at the point of approval. Where the lead time is not acceptable, a full refund is offered as an alternative."
             ]
           },
@@ -84,14 +84,14 @@ export default function ReturnsPage() {
             heading: "Damage in Transit",
             paragraphs: [
               "Report any damage within forty-eight hours of delivery with photographs of the piece and the outer crate, sent to clientcare@theluxeversion.com with your reference number.",
-              "The studio arranges collection within seven working days (fourteen for international) and dispatches a replacement where the edition allows, or arranges restoration by the original maker where it does not. All in-transit damage is covered by insurance â€” no cost is passed to the customer."
+              "The studio arranges collection within seven working days (fourteen for international) and dispatches a replacement where the edition allows, or arranges restoration by the original maker where it does not. All in-transit damage is covered by insurance — no cost is passed to the customer."
             ]
           },
           {
             heading: "Manufacturing Defects",
             paragraphs: [
               "Pieces are inspected before dispatch and documented photographically. If a defect becomes apparent within the first thirty days of ownership, write with photographs and the reference number. Verified defects are addressed by replacement or by restoration at the house's choice; the customer bears no cost.",
-              "Normal handmade variation â€” small asymmetries, patina, grain, firing marks â€” is a feature of the work and is not treated as a defect."
+              "Normal handmade variation — small asymmetries, patina, grain, firing marks — is a feature of the work and is not treated as a defect."
             ]
           },
           {
@@ -108,13 +108,13 @@ export default function ReturnsPage() {
             heading: "If the Studio Declines a Return",
             paragraphs: [
               "Returns may be declined where the piece does not meet the condition requirements above. In such cases the studio sends photographs of the condition on receipt and arranges return of the piece to the customer at the customer's cost.",
-              "A declined return decision can be appealed in writing to clientcare@theluxeversion.com within seven working days â€” a second review by a senior member of the studio follows within five working days."
+              "A declined return decision can be appealed in writing to clientcare@theluxeversion.com within seven working days — a second review by a senior member of the studio follows within five working days."
             ]
           }
         ]}
         closing={{
           body:
-            "A return, refund, or replacement begins with a note â€” reference number, a photograph, a sentence on what isn't working. The studio handles the rest.",
+            "A return, refund, or replacement begins with a note — reference number, a photograph, a sentence on what isn't working. The studio handles the rest.",
           ctaLabel: "Write to the studio",
           ctaHref: "/contact"
         }}

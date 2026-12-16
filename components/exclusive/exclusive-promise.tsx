@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { motion } from "framer-motion";
 
@@ -8,10 +8,10 @@ export function ExclusivePromise() {
       className="relative bg-ink py-24 text-chalk md:py-40"
       aria-labelledby="exclusive-promise-heading"
     >
-      {/* Chanel-style centred cluster â€” matches CollectionManifesto / EditIntro
+      {/* Chanel-style centred cluster — matches CollectionManifesto / EditIntro
           so the page reads in the same manifesto language as the rest of the
-          house. Small kicker-with-hairlines â†’ wide display heading â†’ stacked
-          body paragraphs â†’ divider â†’ signature lines. */}
+          house. Small kicker-with-hairlines → wide display heading → stacked
+          body paragraphs → divider → signature lines. */}
       <div className="mx-auto flex max-w-editorial flex-col items-center px-6 text-center md:px-14">
         {/* Eyebrow with flanking hairlines */}
         <motion.p
@@ -24,7 +24,7 @@ export function ExclusivePromise() {
           The Promise of the House
         </motion.p>
 
-        {/* Display heading â€” same typographic treatment as the other manifestos */}
+        {/* Display heading — same typographic treatment as the other manifestos */}
         <motion.h2
           id="exclusive-promise-heading"
           initial={{ opacity: 0, y: 24 }}
@@ -36,7 +36,7 @@ export function ExclusivePromise() {
           Artistry without borders
         </motion.h2>
 
-        {/* Body paragraphs â€” centred, narrow column, same scale as sibling
+        {/* Body paragraphs — centred, narrow column, same scale as sibling
             manifestos (max-w-xl, 14/15 px, leading 1.9). Breathing room
             between paragraphs keeps the stack from feeling wall-of-text. */}
         <motion.div
@@ -90,7 +90,7 @@ export function ExclusivePromise() {
           className="mx-auto mt-16 block h-px w-14 origin-center bg-chalk/40 md:mt-20"
         />
 
-        {/* Signature lines â€” close the section with brand mantra, same
+        {/* Signature lines — close the section with brand mantra, same
             uppercase-tracked treatment as elsewhere on the page. */}
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -99,7 +99,7 @@ export function ExclusivePromise() {
           transition={{ duration: 0.7, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="mt-10 text-[11px] uppercase tracking-[0.03em] text-chalk/85 md:text-[12px]"
         >
-          Rooted in India Â· Destined for the world
+          Rooted in India · Destined for the world
         </motion.p>
 
         <motion.p
@@ -109,7 +109,7 @@ export function ExclusivePromise() {
           transition={{ duration: 0.7, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
           className="mt-4 text-[11px] uppercase tracking-[0.03em] text-chalk/55 md:text-[12px]"
         >
-          Artistry Â· Intention Â· Legacy
+          Artistry · Intention · Legacy
         </motion.p>
       </div>
     </section>

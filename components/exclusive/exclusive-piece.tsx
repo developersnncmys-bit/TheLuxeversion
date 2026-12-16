@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -9,7 +9,7 @@ import type { ExclusivePiece as ExclusivePieceType } from "@/lib/content";
 // A single made-to-order piece on the Luxe Atelier page. Composition is
 // a vitrine: a small, centred product image sitting inside a large black
 // pocket, with the caption floating to its side. Negative space is the
-// loudest element on the page â€” the piece is read as a precious object
+// loudest element on the page — the piece is read as a precious object
 // placed under a spotlight, not as a product-grid tile.
 //
 // Pieces alternate sides so the sequence sways softly down the page.
@@ -34,7 +34,7 @@ export function ExclusivePiece({
       className="relative bg-ink text-chalk"
     >
       <div className="mx-auto grid max-w-editorial grid-cols-1 items-center gap-16 px-6 py-16 md:grid-cols-12 md:gap-10 md:px-14 md:py-24 lg:py-28">
-        {/* Image column â€” deliberately small: a quarter of the width on
+        {/* Image column — deliberately small: a quarter of the width on
             desktop, giving the surrounding black room to breathe. */}
         <motion.figure
           initial={{ opacity: 0, y: 16 }}
@@ -50,7 +50,7 @@ export function ExclusivePiece({
           <Link href={`/exclusive/${piece.slug}`} aria-label={`Open ${piece.name}`} className="group block h-full w-full">
             <SafeImage
               src={piece.image}
-              alt={`${piece.name} â€” ${piece.discipline}`}
+              alt={`${piece.name} — ${piece.discipline}`}
               fallbackSeed={`exclusive-${piece.slug}`}
               fill
               sizes="(min-width: 768px) 50vw, 88vw"
@@ -60,7 +60,7 @@ export function ExclusivePiece({
           </Link>
         </motion.figure>
 
-        {/* Caption column â€” sparse, centred vertically against the image.
+        {/* Caption column — sparse, centred vertically against the image.
             Numeral is a quiet gold marker; name is the loudest word on the
             page; everything else sits beneath a hairline. */}
         <div
@@ -133,7 +133,7 @@ export function ExclusivePiece({
             {piece.body}
           </motion.p>
 
-          {/* Compact spec line â€” material Â· dimensions Â· lead time as one
+          {/* Compact spec line — material · dimensions · lead time as one
               inline rail. Lower visual weight than the previous dl stack. */}
           <motion.p
             initial={{ opacity: 0, y: 8 }}
@@ -142,10 +142,10 @@ export function ExclusivePiece({
             transition={{ duration: 0.5, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
             className="mt-8 text-[10px] uppercase tracking-[0.26em] text-chalk/45"
           >
-            {piece.material} Â· {piece.dimensions} Â· Lead time {piece.leadTime}
+            {piece.material} · {piece.dimensions} · Lead time {piece.leadTime}
           </motion.p>
 
-          {/* Price + Add to Bag â€” the resolution of the composition. */}
+          {/* Price + Add to Bag — the resolution of the composition. */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ export function ExclusivePiece({
           >
             <div>
               <p className="font-display text-[clamp(1.1rem,1.3vw,1.25rem)] font-light tracking-[0.02em] text-chalk">
-                â‚¹ {piece.price.inr.toLocaleString("en-IN")}
+                ₹ {piece.price.inr.toLocaleString("en-IN")}
                 <span className="text-chalk/50">*</span>
               </p>
               <p className="mt-1 text-[9px] uppercase tracking-[0.26em] text-chalk/40">

@@ -1,8 +1,8 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { categorySlug, isExclusiveHandle, type Product } from "@/lib/content";
 
 // Minimal breadcrumb that sits just above the site footer. Chanel places it
-// there â€” quiet reassurance of location, never announced at the top.
+// there — quiet reassurance of location, never announced at the top.
 export function ProductBreadcrumb({ product }: { product: Product }) {
   const isExclusive = isExclusiveHandle(product.handle);
   const crumbs = isExclusive
@@ -41,7 +41,7 @@ export function ProductBreadcrumb({ product }: { product: Product }) {
             )}
             {i < crumbs.length - 1 && (
               <span aria-hidden className="text-chalk/25">
-                Â·
+                ·
               </span>
             )}
           </li>

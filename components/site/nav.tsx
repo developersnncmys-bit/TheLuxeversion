@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +18,7 @@ const PRIMARY_LINKS: Array<{ href: string; label: string; tag?: string }> = [
   { href: "/the-studio", label: "The Studio" }
 ];
 
-// Sits inside the floating dark panel below the wordmark â€” sub-taxonomy of the Objects umbrella.
+// Sits inside the floating dark panel below the wordmark — sub-taxonomy of the Objects umbrella.
 const COLLECTION_SUBLINKS = [
   { href: "/collections/objects", label: "All Objects" },
   { href: "/collections/sculptures", label: "Sculptures" },
@@ -53,7 +53,7 @@ export function Nav() {
   const isSignedIn = !!user;
   const isProductPage = pathname.startsWith("/collections/");
   const isExclusivePage = pathname.startsWith("/exclusive");
-  // /exclusive/<slug> â†’ the detail page. Treated like a product detail page:
+  // /exclusive/<slug> → the detail page. Treated like a product detail page:
   // no auto-opened floating dropdown over the hero.
   const isExclusiveDetailPage = pathname.startsWith("/exclusive/");
   // Cart + checkout flow: nav flips to white (like product pages) and the
@@ -63,7 +63,7 @@ export function Nav() {
     pathname.startsWith("/cart") || pathname.startsWith("/checkout");
   // Treat checkout + Luxe Atelier the same as product pages for white-nav styling.
   const navLight = isProductPage || isCheckoutPage || isExclusivePage;
-  // Three-or-more segments under /collections â†’ product detail page.
+  // Three-or-more segments under /collections → product detail page.
   // Distinct from `isProductPage` (which covers any collections subpath and
   // drives the white/ink nav styling); this narrower flag suppresses the
   // auto-dropdown pill that would otherwise sit on top of the product hero.
@@ -81,12 +81,12 @@ export function Nav() {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 40);
-      // Past-hero trigger â€” swaps the full nav for a compact rectangular panel
+      // Past-hero trigger — swaps the full nav for a compact rectangular panel
       // once the hero has scrolled out of view. Small buffer so the swap fires
       // just before the hero fully exits.
       setPastHero(window.scrollY > window.innerHeight - 80);
       /* Footer counts as "revealed" once its top edge has scrolled into
-         the top ~20% of the viewport â€” at that point the client-services
+         the top ~20% of the viewport — at that point the client-services
          strip is dominant on screen and the nav should retract. */
       const footer = document.querySelector("footer");
       if (footer) {
@@ -103,7 +103,7 @@ export function Nav() {
     };
   }, []);
 
-  // Recompute scroll-derived state on route change â€” Nav is persistent across
+  // Recompute scroll-derived state on route change — Nav is persistent across
   // client-side navigations, so pastHero/scrolled would otherwise stay stale
   // until the next scroll event fires and briefly render both bars at once.
   // Two passes: one now (in case scroll is already correct) and one on the
@@ -124,7 +124,7 @@ export function Nav() {
   }, [pathname]);
 
   // Watch for light-background sections (marked with data-nav-invert) sitting
-  // under the nav. Scroll-based check is the source of truth â€” recomputes the
+  // under the nav. Scroll-based check is the source of truth — recomputes the
   // full set every scroll, so the state can never get stuck on stale entries.
   useEffect(() => {
     const NAV_BAND = 80; // pixels from viewport top the nav pill occupies
@@ -169,13 +169,13 @@ export function Nav() {
         className={clsx(
           // group/nav lives on <header> (not the inner bar) so that
           // group-hover/nav:* keeps firing while the mouse is on the floating
-          // dropdown panel below the bar â€” the panel is a header child but a
+          // dropdown panel below the bar — the panel is a header child but a
           // sibling of the bar, so CSS :hover on the bar itself would drop.
           "group/nav fixed inset-x-0 top-0 z-50 text-chalk transition-transform duration-500 ease-silk",
           footerRevealed && !menuOpen ? "-translate-y-full" : "translate-y-0"
         )}
       >
-        {/* Compact rectangular panel â€” only shown after the hero has scrolled past.
+        {/* Compact rectangular panel — only shown after the hero has scrolled past.
             Replaces the full navbar (wordmark + icons + sublinks) with a small
             floating pill of the main page links. */}
         <AnimatePresence>
@@ -222,24 +222,24 @@ export function Nav() {
           )}
         </AnimatePresence>
 
-        {/* Full navbar â€” visible only over the hero. Fades out once pastHero fires. */}
+        {/* Full navbar — visible only over the hero. Fades out once pastHero fires. */}
         <div
           className={clsx(
             "w-full border-b transition-[background-color,border-color,color,backdrop-filter,opacity] duration-500 ease-silk",
             menuOpen
               ? "border-transparent bg-transparent"
               : navLight
-                ? // Product + checkout pages get the inverted look permanently â€” white bar, ink text.
+                ? // Product + checkout pages get the inverted look permanently — white bar, ink text.
                   "border-ink/10 bg-white text-ink"
                 : scrolled
                   ? "border-chalk/10 bg-ink/75 backdrop-blur-md md:group-hover/nav:border-ink/10 md:group-hover/nav:bg-white md:group-hover/nav:text-ink md:group-hover/nav:backdrop-blur-none"
-                  : // At the top (over the hero) â€” solid dark bar; on md+ hover, whole strip inverts to white with dark text (Chanel-style). Gated to md+ so touch devices don't get stuck in the inverted state after a tap.
+                  : // At the top (over the hero) — solid dark bar; on md+ hover, whole strip inverts to white with dark text (Chanel-style). Gated to md+ so touch devices don't get stuck in the inverted state after a tap.
                     "border-transparent bg-ink md:group-hover/nav:bg-white md:group-hover/nav:text-ink",
             pastHero && !menuOpen && !navLight && "pointer-events-none opacity-0"
           )}
         >
           <div className="relative mx-auto flex h-16 max-w-editorial items-center justify-end px-4 md:h-20 md:px-10">
-            {/* Mobile-only hamburger â€” fills the gap left by the hidden desktop link row.
+            {/* Mobile-only hamburger — fills the gap left by the hidden desktop link row.
                 Without this, mobile users cannot open the overlay menu and have no way
                 to reach The Collection / The House / The Studio. */}
             <button
@@ -281,7 +281,7 @@ export function Nav() {
                   - `dark-bg-logo.png`  = white-coloured mark, for use ON dark bg
                 Previously the swap was driven by React state (`navHovered`),
                 which could lag behind the CSS `group-hover/nav:bg-white` that
-                flips the bar background on desktop â€” so the bar would turn
+                flips the bar background on desktop — so the bar would turn
                 white while the logo stayed on the dark-bg (light) asset and
                 disappear. Now both logos render stacked and visibility is
                 driven by the same CSS `group-hover/nav` (and the `navLight`
@@ -289,11 +289,11 @@ export function Nav() {
                 bar background can never go out of sync. */}
             <Link
               href="/"
-              aria-label="THE LUXE VERSION â€” home"
+              aria-label="THE LUXE VERSION — home"
               className="absolute left-1/2 top-1/2 z-[60] -translate-x-1/2 -translate-y-1/2"
             >
               <div className="relative h-8 w-[calc(2172/724*2rem)] md:h-12 md:w-[calc(2172/724*3rem)]">
-                {/* Dark-bg (light-coloured) mark â€” the default over the dark
+                {/* Dark-bg (light-coloured) mark — the default over the dark
                     nav bar. Fades out when the bar inverts to white on
                     desktop hover, and is hidden entirely on `navLight` pages
                     (where the bar is always white). */}
@@ -306,13 +306,13 @@ export function Nav() {
                   className={clsx(
                     "object-contain transition-opacity duration-500 ease-silk",
                     menuOpen
-                      ? "opacity-100" // overlay is dark â€” keep light-mark visible
+                      ? "opacity-100" // overlay is dark — keep light-mark visible
                       : navLight
-                        ? "opacity-0" // bar is white â€” hide light-mark
+                        ? "opacity-0" // bar is white — hide light-mark
                         : "opacity-100 md:group-hover/nav:opacity-0" // default + hover flip
                   )}
                 />
-                {/* White-bg (dark-coloured) mark â€” shown whenever the bar is
+                {/* White-bg (dark-coloured) mark — shown whenever the bar is
                     light. Mirrors the bar's own `bg-white` conditions so the
                     two stay perfectly in sync. */}
                 <Image
@@ -391,9 +391,9 @@ export function Nav() {
             </nav>
           </div>
 
-          {/* Below-wordmark row â€” swaps content based on hover:
-              unhovered = page links (Home, The Collection, â€¦)
-              hovered = collection sublinks (All Objects, Sculptures, â€¦)
+          {/* Below-wordmark row — swaps content based on hover:
+              unhovered = page links (Home, The Collection, …)
+              hovered = collection sublinks (All Objects, Sculptures, …)
               Checkout flow always shows the category sublinks so visitors can
               still browse mid-purchase, but never the page-level links which
               feel out of place on a transactional page. */}
@@ -426,7 +426,7 @@ export function Nav() {
           )}
         </div>
 
-        {/* Floating dark dropdown panel â€” appears below the navbar on hover.
+        {/* Floating dark dropdown panel — appears below the navbar on hover.
             Only over the hero (before the compact panel takes over). */}
         <AnimatePresence>
           {(navHovered || pathname.startsWith("/collections/") || isExclusivePage) && !menuOpen && !pastHero && !isProductDetailPage && !isCheckoutPage && !isExclusiveDetailPage && (
@@ -520,7 +520,7 @@ export function Nav() {
                         )}
                       </Link>
 
-                      {/* Collection sublinks â€” stacked vertically with a soft
+                      {/* Collection sublinks — stacked vertically with a soft
                           indent so the hierarchy under "The Collection" reads
                           clearly instead of wrapping mid-row. */}
                       {l.href === "/collections" && (
@@ -545,7 +545,7 @@ export function Nav() {
 
               <div className="mt-16 flex flex-col gap-8 border-t border-chalk/15 pt-8 md:flex-row md:items-end md:justify-between">
                 <div className="flex flex-col gap-6">
-                  {/* Utility actions â€” Account, Wishlist, Contrast toggle. These
+                  {/* Utility actions — Account, Wishlist, Contrast toggle. These
                       live in the top-bar icon cluster on desktop but are hidden
                       there on mobile to save space, so they re-surface here. */}
                   <ul className="flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -596,7 +596,7 @@ export function Nav() {
                 </div>
 
                 <p className="text-[10px] uppercase tracking-[0.32em] text-chalk/40">
-                  India Â· English
+                  India · English
                 </p>
               </div>
             </div>

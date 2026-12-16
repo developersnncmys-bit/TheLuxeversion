@@ -1,4 +1,4 @@
-﻿import { notFound } from "next/navigation";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
   EXCLUSIVE_PIECES,
@@ -20,9 +20,9 @@ type Params = { slug: string };
 
 export function generateMetadata({ params }: { params: Params }): Metadata {
   const piece = EXCLUSIVE_PIECES.find((p) => p.slug === params.slug);
-  if (!piece) return { title: "Not found â€” The Luxe Version" };
+  if (!piece) return { title: "Not found — The Luxe Version" };
   return {
-    title: `${piece.name} â€” Luxe Atelier â€” The Luxe Version`,
+    title: `${piece.name} — Luxe Atelier — The Luxe Version`,
     description: piece.body
   };
 }
