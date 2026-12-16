@@ -133,7 +133,7 @@ export function HouseStory() {
                 leading. Pull-quote and closing-italic are given extra
                 top/bottom breathing room so they feel like beats in the
                 story rather than flush paragraphs. */}
-          <div className="col-span-12 space-y-7 md:col-span-7 md:max-w-xl">
+          <div className="col-span-12 space-y-7 md:col-span-7 md:max-w-2xl">
             {LINES.map((line, i) => (
               <ScrubLine
                 key={i}
