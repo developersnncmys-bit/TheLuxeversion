@@ -119,13 +119,13 @@ function SlideOne() {
       </motion.h1>
       <motion.p
         variants={fadeUp}
-        className="mt-8 font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light leading-[1.3] text-chalk/90 [text-wrap:balance] md:mt-10"
+        className="mt-8 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 [text-wrap:balance] md:mt-10 md:leading-[1.8]"
       >
         The extraordinary, seen through a different lens.
       </motion.p>
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.6] text-chalk/70 md:mt-5"
+        className="mt-4 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-5 md:leading-[1.8]"
       >
         Inspired by the interplay of art, design and the unexpected,
         THE&nbsp;EDIT brings together a considered ensemble of sculptural
@@ -133,7 +133,7 @@ function SlideOne() {
       </motion.p>
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light leading-[1.5] text-chalk/85 md:mt-5"
+        className="mt-4 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-5 md:leading-[1.8]"
       >
         “The House approaches the art of selection with the same
         discernment and artistic intention that define its design
@@ -168,7 +168,7 @@ function SlideTwo() {
       />
       <motion.p
         variants={fadeUp}
-        className="font-display text-[clamp(1rem,1.3vw,1.25rem)] font-light leading-[1.3] text-chalk/75"
+        className="max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:leading-[1.8]"
       >
         A more intimate expression of artistry —
       </motion.p>
@@ -183,7 +183,7 @@ function SlideTwo() {
       </motion.h2>
       <motion.p
         variants={fadeUp}
-        className="mt-8 max-w-xl font-display text-[clamp(0.8125rem,0.9vw,0.9375rem)] font-light leading-[1.6] text-chalk/70 md:mt-10"
+        className="mt-8 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-10 md:leading-[1.8]"
       >
         Through private commissions, the House conceives and crafts
         singular works — every nuance of form, scale, material and
@@ -192,7 +192,7 @@ function SlideTwo() {
       </motion.p>
       <motion.p
         variants={fadeUp}
-        className="mt-4 max-w-xl font-display text-[clamp(0.875rem,1vw,1.0625rem)] font-light leading-[1.5] text-chalk/85 md:mt-5"
+        className="mt-4 max-w-xl font-display text-[clamp(0.95rem,1.2vw,1.1rem)] font-light leading-[1.75] text-chalk/85 md:mt-5 md:leading-[1.8]"
       >
         “An intimate dialogue between the House and the individual,
         where personal taste finds expression in a work of art entirely
@@ -220,7 +220,7 @@ function SlideThree() {
       </motion.div>
       <motion.p
         variants={fadeUp}
-        className="font-display text-[clamp(1.5rem,3vw,2.75rem)] font-light leading-[1.1] tracking-[-0.01em] text-chalk [text-wrap:balance]"
+        className="font-display text-[clamp(1.25rem,2.4vw,2.125rem)] font-light leading-[1.15] tracking-[-0.01em] text-chalk/55 [text-wrap:balance]"
       >
         An expression of taste.
         <br />
